@@ -1,0 +1,704 @@
+{
+  "id": "20261201T073554Z",
+  "suite": "short",
+  "params": {
+    "maxTokens": 32000,
+    "model": "anthropic/claude-opus-5.5",
+    "recall": {
+      "name": "recall",
+      "version": "v1"
+    }
+  },
+  "startedAt": "2026-12-01T07:35:54.922752924Z",
+  "results": [
+    {
+      "case": "dev-sum-0",
+      "split": "dev",
+      "scope": "eval/short/dev/dev-sum-0",
+      "passed": true,
+      "reason": "equal",
+      "result": {
+        "answer": "50997",
+        "conversations": [
+          [
+            {
+              "role": "user",
+              "text": "Sum value over the rows of input where group is control and valid is true. Answer with the number only.\n\ninput is an array of 18 items, the first {\"group\":\"control\",\"id\":\"exp-0\",\"valid\":true,\"value\":40206}."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "id": "toolu_01LVq3drESgoT6iyNpgrZfHH",
+                  "input": {
+                    "code": "const n=await recall(\"sum value control valid\");const s=input.filter(r=\u003er.group===\"control\"\u0026\u0026r.valid===true).reduce((a,r)=\u003ea+r.value,0);return {n,s};"
+                  },
+                  "name": "run",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "results": [
+                {
+                  "call": "toolu_01LVq3drESgoT6iyNpgrZfHH",
+                  "output": "{\"n\":[],\"s\":50997}"
+                }
+              ]
+            },
+            {
+              "role": "system",
+              "text": "Turn 2 of 12. If what you have answers the question, answer now."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "text": "50997",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        ],
+        "notes": []
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 113,
+        "cacheRead": 1132,
+        "cacheWrite": 1260
+      },
+      "cost": 8911,
+      "seconds": 3.970088417
+    },
+    {
+      "case": "dev-sum-1",
+      "split": "dev",
+      "scope": "eval/short/dev/dev-sum-1",
+      "passed": true,
+      "reason": "equal",
+      "result": {
+        "answer": "322695",
+        "conversations": [
+          [
+            {
+              "role": "user",
+              "text": "Sum value over the rows of input where group is control and valid is true. Answer with the number only.\n\ninput is an array of 18 items, the first {\"group\":\"control\",\"id\":\"exp-0\",\"valid\":true,\"value\":75081}."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "id": "toolu_01HL7JGLaBxisyosZwqDGnHi",
+                  "input": {
+                    "code": "const notes = await recall(\"sum value control valid\");\nconst s = input.filter(r=\u003er.group===\"control\"\u0026\u0026r.valid===true).reduce((a,r)=\u003ea+r.value,0);\nreturn {notes, s, n: input.length, sample: input.slice(0,3)};"
+                  },
+                  "name": "run",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "results": [
+                {
+                  "call": "toolu_01HL7JGLaBxisyosZwqDGnHi",
+                  "output": "{\"notes\":[],\"s\":322695,\"n\":18,\"sample\":[{\"group\":\"control\",\"id\":\"exp-0\",\"valid\":true,\"value\":75081},{\"group\":\"treatment\",\"id\":\"exp-1\",\"valid\":false,\"value\":43360},{\"group\":\"control\",\"id\":\"exp-2\",\"valid\":true,\"value\":37813}]}"
+                }
+              ]
+            },
+            {
+              "role": "system",
+              "text": "Turn 2 of 12. If what you have answers the question, answer now."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "signature": "CAQS/AYKEAgUGAI4AUIIdGhpbmtpbmcSDFuYro+Xw5y/QCtyhxoMX3UGCYJv4auG8lORIjBQ0YuWMIFwffw2hlOPHdQrApzHDxGAlXJ7H8yUs7ZNPnLHIfXEQ5EeHwO9VXJgiw8qmQbHsWJq126ji+LOCTte+d5vDKdsD1OUtBx0WtBWJopa89UotJna5dXwec9llqI7C6SUO+56BWcNpS7qkSb27qD//f8yT5Yt+cffUvNzeE1Qz9Lk2e0EGfeFMzZLInXnmyHX8IZEqUrBqRR4gN3wmAHfTYXHafsLMHApMxUiO6bZ9hOBllBfD8N0+Y7tjO5oouIVMzhePjMGSASspd/JSApcuR+Lk1f7wpX1+D8N+lUnbEPn+AwRs/+TKbr3h2cZ7olWeQprzPM790TzT9tKVriAvZNaVKvkxMATDzQjd9muj9/h+FcjJaTY8VuYsnlIrQfi8hImPA6jPiwCleFNW2DFq6qrD8CEOmeaWWl0uqd7a5qEUkrP3nBOzADmX1g3tNyxoFp46C0sPOMzuuh6j2rY/KeFh0Ktmd3PpIzJ+wiSZwmZafHqR/3/WIefk7ymi/ZysJ5rwGIjOLzI9mj+1+/OlKbcTkQlMJVxdnKra+J5ho/ipQiQhBzWl1WP1DDjaH5+EzbCFdZi3Vwn4taDnQ20ZsEi1tJ8hqvIfv0wSqx/s1LZqTc5ldajZVWQaMfElLrVbhZQd7/eSxCIaLGe7Vohec2auU4/FyEMRa9PloEW7SEp9U1/Iu36NggfyK7gp+QCVfvnLqz9OF+zWgPzwaUuvbOoJ6fLxN3mb8YFZllLPWZN+U2OBaU1ko4hJH2nn+lzZcoCHA6OG3+c9L2NgifNdSqTwEyQXjwpUIMrAwwa+i1pyjJHcKNbKXRzXGjDgRsO4fefUcAJ4UuoHqo6HdJbZZAwKyEGbStYj9DNfdmd5JbI78EWvT8cLlvdz/AXsF5VHSEQNbxUH5ifhvC5Yu3mTvvnlUlI18qcDEnh6B8LEZKn09++Bo/HVtHXoF6U1HRZkYaK2RAKRaQrIbdX4JN8PDEcKNqcigC6fWtgz9Ts3LfyM+7U69pPD3t/jp4If3wVsS5M49r0tfFW45PTNOt8fWacOKCQ/+irB3U7LSluF2p/k7CU3AJzpwI1i8x3jvUTk9Wra7/KG02VGJIj9j1sMunJzeDHPQNXGAE=",
+                  "thinking": "",
+                  "type": "thinking"
+                },
+                {
+                  "text": "322695",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        ],
+        "notes": []
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 214,
+        "cacheRead": 1132,
+        "cacheWrite": 1376
+      },
+      "cost": 11511,
+      "seconds": 4.235463779
+    },
+    {
+      "case": "holdout-sum-2",
+      "split": "holdout",
+      "scope": "eval/short/holdout/holdout-sum-2",
+      "passed": true,
+      "reason": "equal",
+      "result": {
+        "answer": "279919",
+        "conversations": [
+          [
+            {
+              "role": "user",
+              "text": "Sum value over the rows of input where group is control and valid is true. Answer with the number only.\n\ninput is an array of 18 items, the first {\"group\":\"control\",\"id\":\"exp-0\",\"valid\":true,\"value\":1544}."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "id": "toolu_01XDkUCfb8MS6YL2PmZsRPKZ",
+                  "input": {
+                    "code": "const n=await recall(\"sum value control valid\");\nconst s=input.filter(r=\u003er.group===\"control\"\u0026\u0026r.valid===true).reduce((a,r)=\u003ea+r.value,0);\nreturn {n,s};"
+                  },
+                  "name": "run",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "results": [
+                {
+                  "call": "toolu_01XDkUCfb8MS6YL2PmZsRPKZ",
+                  "output": "{\"n\":[],\"s\":279919}"
+                }
+              ]
+            },
+            {
+              "role": "system",
+              "text": "Turn 2 of 12. If what you have answers the question, answer now."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "signature": "CAQS3wYKEAgUGAI4AUIIdGhpbmtpbmcSDFuSJZFh1MIp0+1/txoMx3F6LG8CzGjxub6AIjBDooYCu1mWhNiVDsy0zInRUaaiNXkI6rhkK7ElQWCFBqkeMgit+ep2qgWKa/ZN/Dgq/AW8KA+0bOg7flWn10iIT70TpdCOeiKJPdPtDGAjjl28L0pQ1cUNXwn0/xdxOZeZw6n80jB4HDPUE02CxV8NYPCZ01IYqvI9X1e/GlnILQrqyoD5VkDrnOy7RkFM+scfCDe1P/4TCr3Btuf2PW/k1Zb+7okxP8/VD/shAsbTdzpIGNqUnRQ1t8jH7xQsnPUCQw5cxplAQ9o4KoUEP0NXlf2jWJBIgKWCfKNj4sISTR6RkYs7KmAHeva35pnL61QbInqn6/f9BxAZyCMdODrRdP5QoOuexTJouHMgsI8jCdvdJ9mECnbHw3s5FtaGE1ZtO6UNklmGMC+u1iHxFu8huhjzEsMIac24iDDAUaf8ABduyXfO8JVAeVnDuaC2cbYGj2AeQRP1xGUgsUcudSA8A3x8JQGl985GymBju9EwUNsClIwIW503wPXlu35UuYFkQW2yBJdPgdZUh31YiE789vxfF57iCtEUcp/kwJig05YdVNNWdPwu/0fLMhPsTx+xe7/85K8N3VoujH166d3ZJ2/SR61xom0RwxcTlrCs1HTOVes1KvHF5WU7V77TsU39F2TFHKBdI8a03vHLvVekwhi0mzO/RhmKa42DeKfhXsU2XBMVW1CAIB/uGb5S6PQ++1inM77S76AWsdOhIPT/hvUwSmt4dmuRyp3Gc/Z0O7ZoNXhLEvpdtXZ1MmInl7dwlhvtGUj9tlveMlbS1n+0iUO5uuzZ9k+lQ3axXY4+1ai5Uy6+/cUdy4rneArPh7k11ukknO1C25r8/YdR0Rb/NZsPIPS8qAcQJsKihe0IbNMjDe0yjIdyk0sENDlZbUHzD7dQEq+6iX0A43TI1bZExfMCQXuguwUBCoMvfJr5KFjQWu6W4I8D0+ruF0toJrn43aP4NCNnhF3QTO2piqCLY5y2w8p66TOYUKRC8nlOTddE39ev5RbPEirr9BNLz7OObvUdToLywJbgMbhYF1k35cKsf/DNCuGwSOrhEGhMqPeJKWNIklJsWmr8HyGNwxgB",
+                  "thinking": "",
+                  "type": "thinking"
+                },
+                {
+                  "text": "279919",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        ],
+        "notes": []
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 181,
+        "cacheRead": 2124,
+        "cacheWrite": 270
+      },
+      "cost": 5520,
+      "seconds": 4.888579032
+    },
+    {
+      "case": "dev-max-0",
+      "split": "dev",
+      "scope": "eval/short/dev/dev-max-0",
+      "passed": true,
+      "reason": "equal",
+      "result": {
+        "answer": "exp-15",
+        "conversations": [
+          [
+            {
+              "role": "user",
+              "text": "Which row of input has the largest value among the valid rows? Answer with its id only.\n\ninput is an array of 20 items, the first {\"group\":\"treatment\",\"id\":\"exp-0\",\"valid\":true,\"value\":11324}."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "id": "toolu_01UQ1ygZdQs4WK3rzxZz7B91",
+                  "input": {
+                    "code": "const n=await recall(\"largest value valid rows input\");let v=input.filter(r=\u003er.valid===true);v.sort((a,b)=\u003eb.value-a.value);return {n,top:v.slice(0,3),types:[...new Set(input.map(r=\u003etypeof r.value+typeof r.valid))]};"
+                  },
+                  "name": "run",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "results": [
+                {
+                  "call": "toolu_01UQ1ygZdQs4WK3rzxZz7B91",
+                  "output": "{\"n\":[],\"top\":[{\"group\":\"treatment\",\"id\":\"exp-15\",\"valid\":true,\"value\":74090},{\"group\":\"control\",\"id\":\"exp-13\",\"valid\":true,\"value\":73912},{\"group\":\"treatment\",\"id\":\"exp-10\",\"valid\":true,\"value\":60651}],\"types\":[\"numberboolean\"]}"
+                }
+              ]
+            },
+            {
+              "role": "system",
+              "text": "Turn 2 of 12. If what you have answers the question, answer now."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "text": "exp-15",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        ],
+        "notes": []
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 150,
+        "cacheRead": 1131,
+        "cacheWrite": 1387
+      },
+      "cost": 10286,
+      "seconds": 4.324904133
+    },
+    {
+      "case": "dev-max-1",
+      "split": "dev",
+      "scope": "eval/short/dev/dev-max-1",
+      "passed": true,
+      "reason": "equal",
+      "result": {
+        "answer": "exp-9",
+        "conversations": [
+          [
+            {
+              "role": "user",
+              "text": "Which row of input has the largest value among the valid rows? Answer with its id only.\n\ninput is an array of 20 items, the first {\"group\":\"control\",\"id\":\"exp-0\",\"valid\":false,\"value\":17837}."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "id": "toolu_01LTKGNpri8iQxLfvFEreoXN",
+                  "input": {
+                    "code": "const notes = await recall(\"largest value valid rows input\");\nconst v = input.filter(r =\u003e r.valid === true);\nv.sort((a,b)=\u003eb.value-a.value);\nreturn {notes, top: v.slice(0,3), n: v.length, types: [...new Set(input.map(r=\u003etypeof r.valid+\":\"+typeof r.value))]};"
+                  },
+                  "name": "run",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "results": [
+                {
+                  "call": "toolu_01LTKGNpri8iQxLfvFEreoXN",
+                  "output": "{\"notes\":[],\"top\":[{\"group\":\"treatment\",\"id\":\"exp-9\",\"valid\":true,\"value\":86468},{\"group\":\"control\",\"id\":\"exp-7\",\"valid\":true,\"value\":57153},{\"group\":\"control\",\"id\":\"exp-13\",\"valid\":true,\"value\":53322}],\"n\":12,\"types\":[\"boolean:number\"]}"
+                }
+              ]
+            },
+            {
+              "role": "system",
+              "text": "Turn 2 of 12. If what you have answers the question, answer now."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "text": "exp-9",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        ],
+        "notes": []
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 163,
+        "cacheRead": 1129,
+        "cacheWrite": 1402
+      },
+      "cost": 10620,
+      "seconds": 4.830085751
+    },
+    {
+      "case": "holdout-max-2",
+      "split": "holdout",
+      "scope": "eval/short/holdout/holdout-max-2",
+      "passed": true,
+      "reason": "equal",
+      "result": {
+        "answer": "exp-5",
+        "conversations": [
+          [
+            {
+              "role": "user",
+              "text": "Which row of input has the largest value among the valid rows? Answer with its id only.\n\ninput is an array of 20 items, the first {\"group\":\"treatment\",\"id\":\"exp-0\",\"valid\":false,\"value\":23816}."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "id": "toolu_015vPn3uhrAR9tRdLERdQi9Y",
+                  "input": {
+                    "code": "const r=await recall(\"largest value valid rows input\");\nconst v=input.filter(x=\u003ex.valid===true);\nv.sort((a,b)=\u003eb.value-a.value);\nreturn {r,top:v.slice(0,3),n:v.length,types:[...new Set(input.map(x=\u003etypeof x.value+typeof x.valid))]};"
+                  },
+                  "name": "run",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "results": [
+                {
+                  "call": "toolu_015vPn3uhrAR9tRdLERdQi9Y",
+                  "output": "{\"r\":[],\"top\":[{\"group\":\"treatment\",\"id\":\"exp-5\",\"valid\":true,\"value\":97069},{\"group\":\"treatment\",\"id\":\"exp-16\",\"valid\":true,\"value\":96862},{\"group\":\"control\",\"id\":\"exp-9\",\"valid\":true,\"value\":89980}],\"n\":9,\"types\":[\"numberboolean\"]}"
+                }
+              ]
+            },
+            {
+              "role": "system",
+              "text": "Turn 2 of 12. If what you have answers the question, answer now."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "text": "exp-5",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        ],
+        "notes": []
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 159,
+        "cacheRead": 1131,
+        "cacheWrite": 1401
+      },
+      "cost": 10536,
+      "seconds": 4.800363218
+    },
+    {
+      "case": "dev-words-0",
+      "split": "dev",
+      "scope": "eval/short/dev/dev-words-0",
+      "passed": true,
+      "reason": "equal",
+      "result": {
+        "answer": "5",
+        "conversations": [
+          [
+            {
+              "role": "user",
+              "text": "How many times does the word \"closed\" appear in input.text, as a whole word? Answer with the number only.\n\ninput is an object:\n- text: a string of 316 characters: \"above line closed closed fund again rising fund while next next the line below rising rising the and closed its line and again fund its next the kept closed fund line line below fund rising the its i…."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "id": "toolu_01Dgkj52N2tLvTzrmnvQngZh",
+                  "input": {
+                    "code": "const n=(input.text.match(/\\bclosed\\b/g)||[]).length;const r=await recall(\"count word occurrences\");return {n,r};"
+                  },
+                  "name": "run",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "results": [
+                {
+                  "call": "toolu_01Dgkj52N2tLvTzrmnvQngZh",
+                  "output": "{\"n\":5,\"r\":[]}"
+                }
+              ]
+            },
+            {
+              "role": "system",
+              "text": "Turn 2 of 12. If what you have answers the question, answer now."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "text": "5",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        ],
+        "notes": []
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 94,
+        "cacheRead": 1168,
+        "cacheWrite": 1278
+      },
+      "cost": 8628,
+      "seconds": 5.65420684
+    },
+    {
+      "case": "holdout-words-1",
+      "split": "holdout",
+      "scope": "eval/short/holdout/holdout-words-1",
+      "passed": true,
+      "reason": "equal",
+      "result": {
+        "answer": "3",
+        "conversations": [
+          [
+            {
+              "role": "user",
+              "text": "How many times does the word \"closed\" appear in input.text, as a whole word? Answer with the number only.\n\ninput is an object:\n- text: a string of 204 characters: \"kept below while and line while the rising line kept and closed next kept above line its above while below fund closed and while closed the above the its fund rising below it and line the the the the…."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "id": "toolu_013Gnr5FTNk17tgqciw6tnLH",
+                  "input": {
+                    "code": "const r=await recall(\"count word occurrences in text\");const m=input.text.match(/\\bclosed\\b/g);return {r,n:m?m.length:0};"
+                  },
+                  "name": "run",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "results": [
+                {
+                  "call": "toolu_013Gnr5FTNk17tgqciw6tnLH",
+                  "output": "{\"r\":[],\"n\":3}"
+                }
+              ]
+            },
+            {
+              "role": "system",
+              "text": "Turn 2 of 12. If what you have answers the question, answer now."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "text": "3",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        ],
+        "notes": []
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 97,
+        "cacheRead": 1165,
+        "cacheWrite": 1277
+      },
+      "cost": 8682,
+      "seconds": 4.595186944
+    },
+    {
+      "case": "dev-first-0",
+      "split": "dev",
+      "scope": "eval/short/dev/dev-first-0",
+      "passed": true,
+      "reason": "equal",
+      "result": {
+        "answer": "release-5",
+        "conversations": [
+          [
+            {
+              "role": "user",
+              "text": "Which event in input comes first? Answer with its name only.\n\ninput is an array of 8 items, the first {\"name\":\"release-0\",\"on\":\"2026-03-24\"}."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "id": "toolu_01RobpJAT6G18RWbmybBT1Bz",
+                  "input": {
+                    "code": "const n=await recall(\"event date ordering first\");const s=[...input].sort((a,b)=\u003ea.on\u003cb.on?-1:1);return {n,input}"
+                  },
+                  "name": "run",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "results": [
+                {
+                  "call": "toolu_01RobpJAT6G18RWbmybBT1Bz",
+                  "output": "{\"n\":[],\"input\":[{\"name\":\"release-0\",\"on\":\"2026-03-24\"},{\"name\":\"release-1\",\"on\":\"2026-03-03\"},{\"name\":\"release-2\",\"on\":\"2026-09-12\"},{\"name\":\"release-3\",\"on\":\"2026-11-02\"},{\"name\":\"release-4\",\"on\":\"2026-01-15\"},{\"name\":\"release-5\",\"on\":\"2026-01-06\"},{\"name\":\"release-6\",\"on\":\"2026-05-12\"},{\"name\":\"release-7\",\"on\":\"2026-12-07\"}]}"
+                }
+              ]
+            },
+            {
+              "role": "system",
+              "text": "Turn 2 of 12. If what you have answers the question, answer now."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "text": "release-5",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        ],
+        "notes": []
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 98,
+        "cacheRead": 2107,
+        "cacheWrite": 395
+      },
+      "cost": 4481,
+      "seconds": 3.572890432
+    },
+    {
+      "case": "holdout-first-1",
+      "split": "holdout",
+      "scope": "eval/short/holdout/holdout-first-1",
+      "passed": true,
+      "reason": "equal",
+      "result": {
+        "answer": "release-8",
+        "conversations": [
+          [
+            {
+              "role": "user",
+              "text": "Which event in input comes first? Answer with its name only.\n\ninput is an array of 12 items, the first {\"name\":\"release-0\",\"on\":\"2026-12-25\"}."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "caller": {
+                    "type": "direct"
+                  },
+                  "id": "toolu_01XhQLSuDAhvbWvfgs5gWroz",
+                  "input": {
+                    "code": "const n=await recall(\"which event comes first date format ordering\");\nconst s=[...input].sort((a,b)=\u003ea.on\u003cb.on?-1:1);\nreturn {n,input};"
+                  },
+                  "name": "run",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "results": [
+                {
+                  "call": "toolu_01XhQLSuDAhvbWvfgs5gWroz",
+                  "output": "{\"n\":[],\"input\":[{\"name\":\"release-0\",\"on\":\"2026-12-25\"},{\"name\":\"release-1\",\"on\":\"2026-11-11\"},{\"name\":\"release-2\",\"on\":\"2026-05-03\"},{\"name\":\"release-3\",\"on\":\"2026-07-16\"},{\"name\":\"release-4\",\"on\":\"2026-02-13\"},{\"name\":\"release-5\",\"on\":\"2026-09-22\"},{\"name\":\"release-6\",\"on\":\"2026-07-13\"},{\"name\":\"release-7\",\"on\":\"2026-11-24\"},{\"name\":\"release-8\",\"on\":\"2026-01-06\"},{\"name\":\"release-9\",\"on\":\"2026-10-21\"},{\"name\":\"release-10\",\"on\":\"2026-02-01\"},{\"name\":\"release-11\",\"on\":\"2026-01-28\"}]}"
+                }
+              ]
+            },
+            {
+              "role": "system",
+              "text": "Turn 2 of 12. If what you have answers the question, answer now."
+            },
+            {
+              "role": "assistant",
+              "turn": [
+                {
+                  "text": "release-8",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        ],
+        "notes": []
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 104,
+        "cacheRead": 1115,
+        "cacheWrite": 1473
+      },
+      "cost": 9792,
+      "seconds": 4.391092793
+    }
+  ],
+  "scores": {
+    "dev": {
+      "cases": 6,
+      "passed": 6
+    },
+    "holdout": {
+      "cases": 4,
+      "passed": 4
+    }
+  },
+  "dialogs": 20,
+  "usage": {
+    "input": 310,
+    "output": 1373,
+    "cacheRead": 13334,
+    "cacheWrite": 11519
+  },
+  "cost": 88967,
+  "seconds": 17.408503269
+}
