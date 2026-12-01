@@ -1,0 +1,21 @@
+market.search(words) returns the TypeScript declarations of the tools that match words, such as "risk.measure" or "fund trend": each one's input and output types. Read a tool's declaration before the first call to it.
+- market.backtest: Trades a symphony from 10,000 in cash as Composer does
+- market.bars: Cached bars for a fund or breadth-universe ticker, oldest first
+- market.calendar: Dated events from today on, in date order, as listed now
+- market.day: Your trading day as code reads it now, each item with a key
+- market.documents.list: Published documents glud keeps, newest first
+- market.documents.read: One document the documents tool listed, by its key
+- market.drawings: The lines you drew on your charts in glud.app, by ticker
+- market.filings.goodwill: Consolidated goodwill and supporting EDGAR evidence as of a cutoff
+- market.jobs.list: Each of glud's jobs
+- market.jobs.run: Starts one of glud's jobs and returns at once
+- market.outcomes: What followed a symphony's check at every past session since all its funds traded, or a…
+- market.pipeline: How glud's datasets stand
+- market.portfolio.get_state: Read account state and available valuation at the supplied economic and knowledge cutoffs…
+- market.portfolio.mix: Your symphonies held together at the amounts you put in each, or split evenly when none…
+- market.portfolio.risk: Your broker accounts together as they stand at the latest close
+- market.risk.history: The risk of a symphony's holdings at each close, newest first, measured after the close
+- market.risk.measure: The risk of any mix of funds at a close, such as a planned move to cash or a portfolio's…
+- market.series: One period of a FRED series, as available in ALFRED on a date
+- market.trend: One fund or breadth-universe ticker against its 200 day average
+- market.watchlist: Current market read

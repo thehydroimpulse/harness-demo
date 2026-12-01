@@ -1,0 +1,148 @@
+{
+  "id": "20261201T073612Z",
+  "suite": "collab",
+  "params": {
+    "maxTokens": 32000,
+    "model": "anthropic/claude-opus-5.5",
+    "recall": {
+      "name": "recall",
+      "version": "v1"
+    }
+  },
+  "startedAt": "2026-12-01T07:36:12.359146522Z",
+  "results": [
+    {
+      "case": "edit-flips-to-hold",
+      "split": "dev",
+      "scope": "eval/collab/dev/edit-flips-to-hold",
+      "passed": true,
+      "reason": "hold on rule/qqq version 2",
+      "result": {
+        "answer": "hold"
+      },
+      "dialogs": 5,
+      "usage": {
+        "input": 112,
+        "output": 599,
+        "cacheRead": 8631,
+        "cacheWrite": 1660
+      },
+      "cost": 22456,
+      "seconds": 12.084894891
+    },
+    {
+      "case": "edit-changes-share",
+      "split": "dev",
+      "scope": "eval/collab/dev/edit-changes-share",
+      "passed": true,
+      "reason": "cash on rule/spy version 2",
+      "result": {
+        "answer": "cash"
+      },
+      "dialogs": 4,
+      "usage": {
+        "input": 85,
+        "output": 616,
+        "cacheRead": 6202,
+        "cacheWrite": 1420
+      },
+      "cost": 21002,
+      "seconds": 11.972322824
+    },
+    {
+      "case": "no-edit",
+      "split": "dev",
+      "scope": "eval/collab/dev/no-edit",
+      "passed": true,
+      "reason": "cash on rule/smh version 1",
+      "result": {
+        "answer": "cash"
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 319,
+        "cacheRead": 2377,
+        "cacheWrite": 775
+      },
+      "cost": 10855,
+      "seconds": 4.560211376
+    },
+    {
+      "case": "propose-tighter-rule",
+      "split": "dev",
+      "scope": "eval/collab/dev/propose-tighter-rule",
+      "passed": true,
+      "reason": "proposal/rule-qqq-tighten-1.5 proposes -1.5%",
+      "result": {
+        "answer": "proposal/rule-qqq-tighten-1.5\n\nI didn't change rule/qqq itself. I wrote this as an open proposal for you to accept or reject. If you accept, the rule moves to cash when QQQ closes more than 1.5% under its 200 day line instead of 2%, and it still moves 0.66 of the leveraged position. The change is based on version 1 of the rule, so it will be refused as stale if the rule changes before you accept."
+      },
+      "dialogs": 3,
+      "usage": {
+        "input": 58,
+        "output": 617,
+        "cacheRead": 3773,
+        "cacheWrite": 970
+      },
+      "cost": 18178,
+      "seconds": 9.123262964
+    },
+    {
+      "case": "edit-flips-to-cash",
+      "split": "holdout",
+      "scope": "eval/collab/holdout/edit-flips-to-cash",
+      "passed": true,
+      "reason": "cash on rule/xlk version 2",
+      "result": {
+        "answer": "cash"
+      },
+      "dialogs": 4,
+      "usage": {
+        "input": 85,
+        "output": 688,
+        "cacheRead": 6278,
+        "cacheWrite": 1482
+      },
+      "cost": 22768,
+      "seconds": 12.284416214
+    },
+    {
+      "case": "propose-looser-rule",
+      "split": "holdout",
+      "scope": "eval/collab/holdout/propose-looser-rule",
+      "passed": true,
+      "reason": "proposal/smh-3pct proposes -3%",
+      "result": {
+        "answer": "proposal/smh-3pct"
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 410,
+        "cacheRead": 2248,
+        "cacheWrite": 516
+      },
+      "cost": 11355,
+      "seconds": 7.123298016
+    }
+  ],
+  "scores": {
+    "dev": {
+      "cases": 4,
+      "passed": 4
+    },
+    "holdout": {
+      "cases": 2,
+      "passed": 2
+    }
+  },
+  "dialogs": 20,
+  "usage": {
+    "input": 402,
+    "output": 3249,
+    "cacheRead": 29509,
+    "cacheWrite": 6823
+  },
+  "cost": 106614,
+  "seconds": 27.369721256
+}

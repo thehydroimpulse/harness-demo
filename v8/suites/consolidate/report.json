@@ -1,0 +1,394 @@
+{
+  "id": "20261201T073639Z",
+  "suite": "consolidate",
+  "params": {
+    "maxTokens": 32000,
+    "model": "anthropic/claude-opus-5.5",
+    "recall": {
+      "name": "recall",
+      "version": "v1"
+    }
+  },
+  "startedAt": "2026-12-01T07:36:39.762131965Z",
+  "results": [
+    {
+      "case": "correction-across-episodes",
+      "split": "dev",
+      "scope": "eval/consolidate/dev/correction-across-episodes",
+      "passed": true,
+      "reason": "1 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/launches/nova-4577",
+        "episodes": 3
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 283,
+        "cacheRead": 2594,
+        "cacheWrite": 820
+      },
+      "cost": 10404,
+      "seconds": 6.103404659
+    },
+    {
+      "case": "note-contradicted",
+      "split": "dev",
+      "scope": "eval/consolidate/dev/note-contradicted",
+      "passed": true,
+      "reason": "1 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/totals",
+        "episodes": 2
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 253,
+        "cacheRead": 2653,
+        "cacheWrite": 746
+      },
+      "cost": 9445,
+      "seconds": 5.68619103
+    },
+    {
+      "case": "preference-from-episode",
+      "split": "dev",
+      "scope": "eval/consolidate/dev/preference-from-episode",
+      "passed": true,
+      "reason": "1 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/market-7-daily-limit",
+        "episodes": 2
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 248,
+        "cacheRead": 2597,
+        "cacheWrite": 709
+      },
+      "cost": 9149,
+      "seconds": 5.197125904
+    },
+    {
+      "case": "reversed-twice",
+      "split": "dev",
+      "scope": "eval/consolidate/dev/reversed-twice",
+      "passed": true,
+      "reason": "1 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/atlas-4984-launch-date",
+        "episodes": 4
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 280,
+        "cacheRead": 2593,
+        "cacheWrite": 921
+      },
+      "cost": 10848,
+      "seconds": 5.36061886
+    },
+    {
+      "case": "note-contradicted-date",
+      "split": "holdout",
+      "scope": "eval/consolidate/holdout/note-contradicted-date",
+      "passed": true,
+      "reason": "1 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/orion",
+        "episodes": 1
+      },
+      "dialogs": 1,
+      "usage": {
+        "input": 4,
+        "output": 182,
+        "cacheRead": 1098,
+        "cacheWrite": 460
+      },
+      "cost": 6176,
+      "seconds": 3.331525183
+    },
+    {
+      "case": "one-of-two-subjects",
+      "split": "holdout",
+      "scope": "eval/consolidate/holdout/one-of-two-subjects",
+      "passed": true,
+      "reason": "1 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/launches/vega-1180, note/launches/lyra-3310",
+        "episodes": 2
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 463,
+        "cacheRead": 2497,
+        "cacheWrite": 845
+      },
+      "cost": 14109,
+      "seconds": 5.880136088
+    },
+    {
+      "case": "many-subjects-1",
+      "split": "dev",
+      "scope": "eval/consolidate/dev/many-subjects-1",
+      "passed": true,
+      "reason": "5 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/nova-1305, note/atlas-6633, note/lyra-7807, note/rhea-7437, note/kepler-1529",
+        "episodes": 25
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 797,
+        "cacheRead": 2549,
+        "cacheWrite": 2104
+      },
+      "cost": 27095,
+      "seconds": 11.468231435
+    },
+    {
+      "case": "many-subjects-2",
+      "split": "dev",
+      "scope": "eval/consolidate/dev/many-subjects-2",
+      "passed": true,
+      "reason": "3 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "I wrote 2 notes: note/kepler-8301 and note/tycho-9397. Each one links back to the episodes it came from.\n\nnote/kepler-8301, new: launches 2026-11-27. Daniel first gave 2026-11-11, then pushed it back 16 days. He later confirmed 2026-11-27.\n\nnote/tycho-9397, updated: launches 2026-10-16. The old note said 2026-10-06. Daniel pushed it back 10 days.\n\nI left note/vega-3845 as it was. It already says 2026-12-15. Daniel pushed that date back 11 days, then cancelled the change, and later confirmed 2026-12-15.\n\nI kept nothing from the routine checks: QQQ against its 200-day line, KMLM flip odds, fund counts, the CPI calendar and one risk reading. Each ended in \"no move\" and won't matter to a later run.\n\nnote/kepler-8301, note/tycho-9397",
+        "episodes": 19
+      },
+      "dialogs": 4,
+      "usage": {
+        "input": 85,
+        "output": 890,
+        "cacheRead": 10438,
+        "cacheWrite": 3409
+      },
+      "cost": 37274,
+      "seconds": 17.324779785
+    },
+    {
+      "case": "many-subjects-3",
+      "split": "dev",
+      "scope": "eval/consolidate/dev/many-subjects-3",
+      "passed": true,
+      "reason": "5 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/nova-6843, note/vega-6198, note/halley-8438, note/atlas-5857",
+        "episodes": 27
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 661,
+        "cacheRead": 2649,
+        "cacheWrite": 2047
+      },
+      "cost": 24110,
+      "seconds": 10.317325903
+    },
+    {
+      "case": "many-subjects-4",
+      "split": "dev",
+      "scope": "eval/consolidate/dev/many-subjects-4",
+      "passed": true,
+      "reason": "4 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/vega-9947, note/halley-9450, note/nova-5228",
+        "episodes": 24
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 542,
+        "cacheRead": 2647,
+        "cacheWrite": 2353
+      },
+      "cost": 23259,
+      "seconds": 10.12151305
+    },
+    {
+      "case": "many-subjects-5",
+      "split": "holdout",
+      "scope": "eval/consolidate/holdout/many-subjects-5",
+      "passed": true,
+      "reason": "5 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/rhea-2995, note/nova-1249, note/orion-6768",
+        "episodes": 27
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 592,
+        "cacheRead": 2647,
+        "cacheWrite": 2210
+      },
+      "cost": 23544,
+      "seconds": 8.877365459
+    },
+    {
+      "case": "many-subjects-6",
+      "split": "holdout",
+      "scope": "eval/consolidate/holdout/many-subjects-6",
+      "passed": true,
+      "reason": "5 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/atlas-1924, note/kepler-9300, note/nova-4964, note/juno-5339",
+        "episodes": 24
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 486,
+        "cacheRead": 2544,
+        "cacheWrite": 2217
+      },
+      "cost": 21439,
+      "seconds": 8.238973124
+    },
+    {
+      "case": "many-subjects-7",
+      "split": "holdout",
+      "scope": "eval/consolidate/holdout/many-subjects-7",
+      "passed": true,
+      "reason": "5 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/nova-5029, note/kepler-9677, note/vega-7803",
+        "episodes": 21
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 557,
+        "cacheRead": 2538,
+        "cacheWrite": 2278
+      },
+      "cost": 23163,
+      "seconds": 8.32763551
+    },
+    {
+      "case": "many-subjects-8",
+      "split": "holdout",
+      "scope": "eval/consolidate/holdout/many-subjects-8",
+      "passed": true,
+      "reason": "5 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/launch/lyra-8553, note/launch/kepler-8343, note/launch/rhea-6300, note/launch/vega-1416, note/launch/atlas-9232",
+        "episodes": 25
+      },
+      "dialogs": 2,
+      "usage": {
+        "input": 31,
+        "output": 550,
+        "cacheRead": 2486,
+        "cacheWrite": 2028
+      },
+      "cost": 21762,
+      "seconds": 5.795498424
+    },
+    {
+      "case": "many-subjects-9",
+      "split": "dev",
+      "scope": "eval/consolidate/dev/many-subjects-9",
+      "passed": true,
+      "reason": "10 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/vega-1101, note/tycho-9881, note/halley-3413, note/nova-7861, note/juno-7144, note/atlas-3999, note/orion-3330, note/lyra-4186, note/rhea-5161",
+        "episodes": 201
+      },
+      "dialogs": 3,
+      "usage": {
+        "input": 58,
+        "output": 1089,
+        "cacheRead": 6011,
+        "cacheWrite": 3397
+      },
+      "cost": 40200,
+      "seconds": 15.730073222
+    },
+    {
+      "case": "many-subjects-10",
+      "split": "dev",
+      "scope": "eval/consolidate/dev/many-subjects-10",
+      "passed": true,
+      "reason": "10 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/tycho-3136, note/kepler-3958, note/vega-4045, note/halley-9150, note/juno-7513, note/rhea-2488, note/lyra-4860, note/orion-1690, note/atlas-4089",
+        "episodes": 164
+      },
+      "dialogs": 4,
+      "usage": {
+        "input": 85,
+        "output": 965,
+        "cacheRead": 10661,
+        "cacheWrite": 4312
+      },
+      "cost": 43335,
+      "seconds": 15.720566853
+    },
+    {
+      "case": "many-subjects-11",
+      "split": "holdout",
+      "scope": "eval/consolidate/holdout/many-subjects-11",
+      "passed": true,
+      "reason": "10 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "note/tycho-1888, note/orion-1579, note/kepler-9109, note/lyra-9271, note/atlas-1769, note/juno-5462, note/halley-4455, note/rhea-7184, note/vega-2186",
+        "episodes": 150
+      },
+      "dialogs": 4,
+      "usage": {
+        "input": 85,
+        "output": 1095,
+        "cacheRead": 10731,
+        "cacheWrite": 4294
+      },
+      "cost": 45858,
+      "seconds": 17.119003786
+    },
+    {
+      "case": "many-subjects-12",
+      "split": "holdout",
+      "scope": "eval/consolidate/holdout/many-subjects-12",
+      "passed": true,
+      "reason": "8 subjects hold their current value, each in a note that refs an episode",
+      "result": {
+        "answer": "I wrote these 7 notes: note/nova-2991, note/rhea-7953, note/halley-5305, note/lyra-5908, note/orion-4652, note/juno-8568, note/kepler-3317\n\n- **nova-2991:** 2026-09-21. It was first 2026-05-20, then corrected to 2026-09-21. It was pushed back 3 days, then set back to 2026-09-21, and Daniel later confirmed that date.\n- **rhea-7953:** 2026-09-02.\n- **halley-5305:** 2026-03-12.\n- **lyra-5908:** 2026-08-07.\n- **orion-4652:** 2026-09-10. It was 2026-08-21, pushed back 20 days.\n- **juno-8568:** 2026-01-18. It was 2026-01-01, pushed back 17 days.\n- **kepler-3317:** 2026-02-28. It was first 2026-11-24, then moved.\n\nI didn't rewrite note/vega-9750. Daniel confirmed it is still 2026-04-12, which is what the note already says. The routine readings (risk checks, QQQ, KMLM, calendar and reading counts) weren't kept, since later runs won't need them.",
+        "episodes": 112
+      },
+      "dialogs": 4,
+      "usage": {
+        "input": 85,
+        "output": 1189,
+        "cacheRead": 9986,
+        "cacheWrite": 3665
+      },
+      "cost": 44444,
+      "seconds": 18.130849689
+    }
+  ],
+  "scores": {
+    "dev": {
+      "cases": 10,
+      "passed": 10
+    },
+    "holdout": {
+      "cases": 8,
+      "passed": 8
+    }
+  },
+  "dialogs": 44,
+  "usage": {
+    "input": 774,
+    "output": 11122,
+    "cacheRead": 79919,
+    "cacheWrite": 38815
+  },
+  "cost": 435614,
+  "seconds": 64.939207515
+}

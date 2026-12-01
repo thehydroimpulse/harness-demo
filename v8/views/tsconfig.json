@@ -1,0 +1,13 @@
+{
+  "extends": "../../../ui/tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "types": ["../../../ui/node_modules/vite/client"],
+    "paths": {
+      "@harness/view": ["../../../ui/src/view/sdk.tsx"],
+      "react": ["../../../ui/node_modules/@types/react/index.d.ts"],
+      "react/jsx-runtime": ["../../../ui/node_modules/@types/react/jsx-runtime.d.ts"]
+    }
+  },
+  "include": ["*.tsx"]
+}
